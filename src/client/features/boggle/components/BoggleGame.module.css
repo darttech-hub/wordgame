@@ -1,0 +1,65 @@
+.container { max-width: 520px; margin: 0 auto; padding: 1rem; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.score { font-size: 1.4rem; font-weight: 700; }
+.foundCount { font-size: 0.85rem; color: #888; }
+
+.timerBar { height: 8px; background: #dee2e6; border-radius: 4px; margin-bottom: 1rem; overflow: hidden; }
+.timerFill { height: 100%; background: #0d6efd; border-radius: 4px; transition: width 1s linear, background-color 0.5s; }
+.timerFillLow { background: #dc3545; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 1rem;
+}
+.cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 800; border-radius: 8px; border: 2px solid #dee2e6;
+  background: #f8f9fa; cursor: pointer; user-select: none; transition: all 0.1s;
+  text-transform: uppercase;
+}
+.cell:hover { border-color: #0d6efd; background: #e7f1ff; }
+.cellSelected { background: #0d6efd; color: #fff; border-color: #0a58ca; }
+.cellDisabled { cursor: default; }
+
+.currentWord {
+  text-align: center; font-size: 1.6rem; font-weight: 800; letter-spacing: 4px;
+  min-height: 2.5rem; margin-bottom: 1rem; text-transform: uppercase;
+}
+.currentWordValid { color: #198754; }
+.currentWordInvalid { color: #6c757d; }
+
+.actions { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem; }
+.btn {
+  padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btnPrimary { background: #0d6efd; color: #fff; }
+.btnSecondary { background: #6c757d; color: #fff; }
+.btnDanger { background: #dc3545; color: #fff; }
+
+.error { color: #dc3545; text-align: center; font-size: 0.85rem; margin-bottom: 0.5rem; }
+
+.foundWords { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.wordTag {
+  padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+  background: #e9ecef; color: #495057;
+}
+.wordTag1 { background: #dee2e6; }
+.wordTag2 { background: #cfe2ff; color: #084298; }
+.wordTag3 { background: #d1e7dd; color: #0a3622; }
+.wordTag5 { background: #e2d9f3; color: #432874; }
+.wordTag11 { background: #ffd700; color: #333; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.overlayBox {
+  background: #fff; border-radius: 16px; padding: 2rem; text-align: center;
+  max-width: 360px; width: 90%; max-height: 80vh; overflow-y: auto;
+}
+.overlayBox h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.allWordsList { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.75rem 0; justify-content: center; }
+.allWordTag { font-size: 0.75rem; padding: 0.15rem 0.4rem; background: #f8f9fa; border-radius: 4px; }
+.allWordTagFound { background: #d1e7dd; color: #0a3622; }

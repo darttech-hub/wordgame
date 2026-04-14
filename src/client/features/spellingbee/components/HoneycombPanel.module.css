@@ -1,0 +1,33 @@
+.board {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.hex {
+  transition: opacity 0.15s;
+  stroke: var(--bg, #1a1a2e);
+  stroke-width: 3;
+}
+
+.hexCenter {
+  fill: #f59e0b;
+}
+
+.hexOuter {
+  fill: #374151;
+}
+
+.hexGlow {
+  fill: #f59e0b;
+}
+
+.hexText {
+  font-size: 22px;
+  font-weight: 700;
+  fill: #fff;
+  user-select: none;
+  pointer-events: none;
+  font-family: inherit;
+  letter-spacing: 0.05em;
+}

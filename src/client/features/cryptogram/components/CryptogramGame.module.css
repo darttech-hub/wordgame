@@ -1,0 +1,75 @@
+.container { max-width: 680px; margin: 0 auto; padding: 1rem; }
+.header { text-align: center; margin-bottom: 1.5rem; }
+.header h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+.header p { color: #666; font-size: 0.875rem; }
+
+.quoteBlock {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 0;
+  margin-bottom: 1.5rem; padding: 1rem;
+  background: #f8f9fa; border-radius: 12px;
+  font-family: monospace;
+}
+
+.wordGroup { display: flex; margin-right: 0.5rem; }
+
+.charCell { display: flex; flex-direction: column; align-items: center; width: 1.8rem; }
+
+.cipherChar {
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; transition: background 0.15s;
+}
+.cipherChar:hover { background: #dee2e6; }
+.cipherCharSelected { background: #0d6efd; color: #fff; }
+.cipherCharRevealed { background: #d1e7dd; color: #0a3622; }
+.cipherCharError { background: #f8d7da; color: #842029; }
+.cipherCharSolved { background: #e2d9f3; }
+
+.plainInput {
+  width: 1.6rem; height: 1.6rem; font-size: 0.85rem; font-weight: 700; text-align: center;
+  border: 1px solid #dee2e6; border-radius: 4px; background: transparent;
+  text-transform: uppercase; letter-spacing: 0;
+}
+
+.punct { font-size: 1.1rem; line-height: 1.6rem; }
+
+.keyboard {
+  display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-bottom: 1rem;
+}
+.key {
+  width: 2.2rem; height: 2.4rem; border: 1px solid #dee2e6; border-radius: 6px;
+  background: #f8f9fa; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: background 0.1s;
+}
+.key:hover:not(:disabled) { background: #dee2e6; }
+.key:disabled { opacity: 0.4; cursor: default; }
+.keyLetter { font-size: 0.8rem; }
+.keyMapping { font-size: 0.65rem; color: #0d6efd; font-weight: 600; }
+.keyRevealed { background: #d1e7dd !important; }
+.keyUsed { opacity: 0.6; }
+
+.actions { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.75rem; }
+.btn {
+  padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 0.85rem; font-weight: 600; transition: opacity 0.2s;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btnPrimary { background: #0d6efd; color: #fff; }
+.btnWarning { background: #fd7e14; color: #fff; }
+.btnSecondary { background: #6c757d; color: #fff; }
+
+.progress { text-align: center; color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
+.error { color: #dc3545; text-align: center; font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.overlayBox {
+  background: #fff; border-radius: 16px; padding: 2rem; text-align: center;
+  max-width: 400px; width: 90%;
+}
+.overlayBox h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.solution { font-size: 0.95rem; font-style: italic; color: #333; margin: 0.75rem 0; }
+.author { font-size: 0.85rem; color: #888; margin-bottom: 1rem; }

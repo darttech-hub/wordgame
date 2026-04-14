@@ -1,0 +1,223 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent-hangman);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.startScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 0;
+}
+
+.categorySelect {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.catBtn {
+  padding: 8px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.catBtn:hover, .catBtn.selected {
+  border-color: var(--accent-hangman);
+  background: rgba(249,115,22,0.1);
+  color: var(--accent-hangman);
+}
+
+.startBtn {
+  padding: 14px 40px;
+  background: var(--accent-hangman);
+  color: #fff;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.startBtn:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.statusBanner {
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-align: center;
+}
+
+.statusBanner.win  { background: rgba(83,141,78,0.2);  color: var(--tile-correct); }
+.statusBanner.lose { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+.gameArea {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.figureArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wrongCount {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.wrongLetters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 24px;
+}
+
+.wrongLetter {
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.wordArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.displayWord {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letterSlot {
+  width: 36px;
+  height: 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 3px solid var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.letterSlot.revealed {
+  color: var(--accent-hangman);
+}
+
+.category {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* Keyboard */
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.kbRow {
+  display: flex;
+  gap: 5px;
+}
+
+.letterBtn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background var(--transition);
+}
+
+.letterBtn:hover:not(:disabled) {
+  background: rgba(249,115,22,0.3);
+  color: var(--accent-hangman);
+}
+
+.letterBtn.correct { background: var(--tile-correct); color: #fff; }
+.letterBtn.wrong   { background: var(--tile-absent);  color: var(--text-secondary); }
+.letterBtn:disabled { cursor: not-allowed; opacity: 0.4; }
+
+.error {
+  color: #ef4444;
+  font-size: 0.875rem;
+}
+
+.answerReveal {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.answerReveal strong {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.restartBtn {
+  padding: 12px 32px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.restartBtn:hover { background: var(--bg-card); }

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env
+*.db
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+.claude/

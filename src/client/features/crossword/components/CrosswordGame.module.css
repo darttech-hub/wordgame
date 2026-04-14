@@ -1,0 +1,179 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.difficultyRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.diffBtn {
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid #334155;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.diffBtn:hover {
+  border-color: #4a90d9;
+  color: #e2e8f0;
+}
+
+.diffBtnActive {
+  border-color: #2563eb;
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+.actionBar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #334155;
+  border-color: #4a90d9;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnCheck {
+  border-color: #f59e0b;
+  color: #fcd34d;
+}
+
+.btnCheck:hover:not(:disabled) {
+  background: #451a03;
+  border-color: #f59e0b;
+}
+
+.btnHint {
+  border-color: #8b5cf6;
+  color: #c4b5fd;
+}
+
+.btnHint:hover:not(:disabled) {
+  background: #2e1065;
+  border-color: #8b5cf6;
+}
+
+.hintBadge {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.errorMsg {
+  color: #f87171;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.status {
+  font-size: 0.78rem;
+  color: #64748b;
+  display: flex;
+  gap: 16px;
+}
+
+/* ── 완성 오버레이 ── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlayCard {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+}
+
+.overlayTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #22c55e, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.overlayStats {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.overlayBtn {
+  padding: 10px 28px;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.overlayBtn:hover {
+  background: #1d4ed8;
+}
+
+/* ── 선택된 클루 표시 ── */
+
+.activeClueBar {
+  background: #1e3a5f;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  color: #93c5fd;
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.activeClueNum {
+  font-weight: 700;
+  margin-right: 6px;
+}

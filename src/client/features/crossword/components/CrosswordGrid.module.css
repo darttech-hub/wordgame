@@ -1,0 +1,82 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  width: min(320px, 80vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 2px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(16px, 5vw, 28px);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  background: #1a1a2e;
+  color: #e2e8f0;
+  border-radius: 4px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cell:hover:not(.blocked) {
+  border-color: #4a90d9;
+}
+
+.blocked {
+  background: #0a0a1a;
+  border-color: #0a0a1a;
+  cursor: default;
+}
+
+.highlighted {
+  background: #1e3a5f;
+  border-color: #4a90d9;
+}
+
+.selected {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
+}
+
+.solved {
+  background: #14532d;
+  border-color: #22c55e;
+}
+
+.error {
+  border-color: #ef4444 !important;
+  animation: shake 0.3s ease;
+}
+
+.number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: clamp(7px, 1.8vw, 10px);
+  font-weight: 600;
+  color: #94a3b8;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.selected .number {
+  color: #bfdbfe;
+}
+
+.highlighted .number {
+  color: #93c5fd;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+}

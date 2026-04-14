@@ -1,0 +1,363 @@
+/* ── Start / Loading ────────────────────────────────────────────────── */
+.start {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.start h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text, #1a202c);
+}
+
+.start p {
+  color: var(--color-muted, #718096);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.rules {
+  text-align: left;
+  display: inline-block;
+  margin: 0 auto 24px;
+  padding-left: 20px;
+  color: var(--color-muted, #718096);
+  line-height: 1.8;
+}
+
+.themeSelect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.themeBtn {
+  padding: 6px 14px;
+  border: 2px solid var(--color-border, #e2e8f0);
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+  color: var(--color-text, #1a202c);
+}
+
+.themeBtn:hover,
+.themeBtnActive {
+  border-color: #667eea;
+  background: #667eea;
+  color: #fff;
+}
+
+.startBtn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.startBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.startBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* ── Game Layout ────────────────────────────────────────────────────── */
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.themeHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 880px;
+}
+
+.themeLabel {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text, #1a202c);
+}
+
+.themeTag {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #667eea;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.progress {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--color-muted, #718096);
+}
+
+/* ── Game Body (grid + word list) ───────────────────────────────────── */
+.gameBody {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 880px;
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────── */
+.gridWrapper {
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.grid {
+  display: grid;
+  gap: 2px;
+  cursor: crosshair;
+}
+
+.cell {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 4px;
+  background: var(--color-cell-bg, #f7fafc);
+  border: 1px solid var(--color-border, #e2e8f0);
+  color: var(--color-text, #1a202c);
+  transition: background 0.1s, color 0.1s;
+  position: relative;
+}
+
+.cellSelected {
+  background: #bee3f8;
+  border-color: #63b3ed;
+  color: #2b6cb0;
+}
+
+.cellFound {
+  border-color: transparent;
+  color: #fff;
+}
+
+.cellHinted {
+  border: 2px dashed #f6ad55;
+  background: #fefcbf;
+  color: #744210;
+}
+
+/* Coloured found-word highlights */
+.foundColor0  { background: #68d391; }
+.foundColor1  { background: #63b3ed; }
+.foundColor2  { background: #fc8181; }
+.foundColor3  { background: #f6ad55; }
+.foundColor4  { background: #b794f4; }
+.foundColor5  { background: #76e4f7; }
+.foundColor6  { background: #f687b3; }
+.foundColor7  { background: #9ae6b4; }
+.foundColor8  { background: #fbd38d; }
+.foundColor9  { background: #a3bffa; }
+.foundColor10 { background: #feb2b2; }
+.foundColor11 { background: #d6bcfa; }
+
+/* ── Word List ──────────────────────────────────────────────────────── */
+.wordList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+}
+
+.wordListTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted, #718096);
+  margin-bottom: 4px;
+}
+
+.wordItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--color-cell-bg, #f7fafc);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.wordFound {
+  text-decoration: line-through;
+  color: var(--color-muted, #718096);
+  background: #f0fff4;
+}
+
+.wordHinted {
+  background: #fffbeb;
+  color: #744210;
+}
+
+.checkIcon {
+  width: 16px;
+  height: 16px;
+  color: #48bb78;
+}
+
+/* ── Controls Row ───────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 880px;
+  align-items: center;
+}
+
+.hintBtn {
+  padding: 8px 20px;
+  border: 2px solid #ed8936;
+  border-radius: 8px;
+  background: transparent;
+  color: #ed8936;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hintBtn:hover:not(:disabled) {
+  background: #ed8936;
+  color: #fff;
+}
+
+.hintBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.newGameBtn {
+  padding: 8px 20px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  background: transparent;
+  color: #667eea;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.newGameBtn:hover:not(:disabled) {
+  background: #667eea;
+  color: #fff;
+}
+
+/* ── Error Banner ───────────────────────────────────────────────────── */
+.error {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fed7d7;
+  color: #c53030;
+  font-size: 0.875rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 880px;
+}
+
+/* ── Result Overlay ─────────────────────────────────────────────────── */
+.resultOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.resultCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.resultIcon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.resultTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a202c;
+}
+
+.resultSub {
+  color: #718096;
+  margin-bottom: 24px;
+}
+
+.resultBtn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.resultBtn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .gameBody {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cell {
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
+  }
+
+  .wordList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

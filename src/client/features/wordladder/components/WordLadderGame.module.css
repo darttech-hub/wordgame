@@ -1,0 +1,65 @@
+.container { max-width: 480px; margin: 0 auto; padding: 1rem; }
+
+.header { text-align: center; margin-bottom: 1.5rem; }
+.header h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+.puzzle { font-size: 1.1rem; color: #666; }
+.optimal { font-size: 0.85rem; color: #888; margin-top: 0.25rem; }
+
+.ladder { display: flex; flex-direction: column; align-items: center; gap: 0; margin-bottom: 1.5rem; }
+
+.wordRow { display: flex; align-items: center; gap: 0.5rem; }
+
+.wordBox {
+  display: flex; gap: 0.25rem;
+  background: #f8f9fa; border-radius: 8px;
+  padding: 0.5rem 0.75rem; border: 2px solid #dee2e6;
+}
+.wordBoxStart { border-color: #6c757d; background: #e9ecef; }
+.wordBoxTarget { border-color: #ffc107; background: #fff3cd; }
+.wordBoxCurrent { border-color: #0d6efd; background: #e7f1ff; }
+
+.letter {
+  width: 2rem; height: 2.5rem; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; border-radius: 4px;
+}
+.letterChanged { background: #ffd700; border-radius: 4px; }
+
+.arrow { font-size: 1.2rem; color: #adb5bd; margin: 0.25rem 0; }
+
+.counter {
+  text-align: center; margin-bottom: 1.5rem;
+  font-size: 1rem; font-weight: 600;
+}
+.counterOptimal { color: #198754; }
+.counterOver { color: #fd7e14; }
+
+.inputRow { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.input {
+  flex: 1; padding: 0.6rem 0.75rem; border: 2px solid #dee2e6; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+}
+.input:focus { outline: none; border-color: #0d6efd; }
+.input.invalid { border-color: #dc3545; }
+
+.btn {
+  padding: 0.6rem 1.2rem; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btnPrimary { background: #0d6efd; color: #fff; }
+.btnSecondary { background: #6c757d; color: #fff; }
+
+.distance { text-align: center; font-size: 0.85rem; color: #888; margin-bottom: 0.5rem; }
+
+.error { color: #dc3545; text-align: center; font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.overlayBox {
+  background: #fff; border-radius: 16px; padding: 2rem; text-align: center;
+  max-width: 320px; width: 90%;
+}
+.overlayBox h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.overlayBox p { color: #555; margin-bottom: 1.25rem; }

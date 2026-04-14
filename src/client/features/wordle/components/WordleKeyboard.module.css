@@ -1,0 +1,43 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  user-select: none;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+}
+
+.key {
+  height: 58px;
+  min-width: 43px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  border: none;
+  color: var(--text-primary);
+}
+
+.key:hover {
+  opacity: 0.85;
+}
+
+.key.wide {
+  min-width: 65px;
+  font-size: 0.75rem;
+}
+
+.key.correct { background: var(--tile-correct); color: #fff; }
+.key.present { background: var(--tile-present); color: #fff; }
+.key.absent  { background: #1a1a1a; color: var(--text-secondary); }

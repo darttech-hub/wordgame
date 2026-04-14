@@ -1,0 +1,54 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+}
+
+.tile {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 2px solid var(--tile-border-default);
+  border-radius: 4px;
+  position: relative;
+}
+
+.tile.active {
+  border-color: var(--tile-border-active);
+}
+
+.tile.correct { background: var(--tile-correct); border-color: var(--tile-correct); color: #fff; }
+.tile.present { background: var(--tile-present); border-color: var(--tile-present); color: #fff; }
+.tile.absent  { background: var(--tile-absent);  border-color: var(--tile-absent);  color: #fff; }
+
+/* flip animation */
+.tile.flipped {
+  animation: flip 0.5s ease forwards;
+}
+
+@keyframes flip {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* bounce animation for active tile */
+.tile.bounce {
+  animation: bounce 0.1s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.1); }
+}

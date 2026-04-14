@@ -1,0 +1,270 @@
+.container {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text, #1a1a1a);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #6b7280);
+  margin: 0;
+}
+
+/* Mistake Counter */
+.mistakeCounter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.mistakeLabel {
+  margin-right: 4px;
+}
+
+.heart {
+  font-size: 1.1rem;
+  transition: opacity 0.3s ease;
+}
+
+.heartFull {
+  color: #e11d48;
+}
+
+.heartEmpty {
+  color: #d1d5db;
+}
+
+/* Solved Groups */
+.solvedGroups {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupBanner {
+  width: 100%;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.groupBannerYellow {
+  background: #f9df6d;
+}
+
+.groupBannerGreen {
+  background: #a0c35a;
+}
+
+.groupBannerBlue {
+  background: #b0c4ef;
+}
+
+.groupBannerPurple {
+  background: #ba81c5;
+}
+
+.groupCategory {
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1a1a1a;
+}
+
+.groupWords {
+  font-size: 0.875rem;
+  color: #2d2d2d;
+}
+
+/* Word Grid */
+.wordGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.wordCard {
+  aspect-ratio: 1 / 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1a1a1a;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  padding: 6px 4px;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.wordCard:hover {
+  background: #e5e7eb;
+}
+
+.wordCardSelected {
+  background: #374151;
+  color: #ffffff;
+  border-color: #374151;
+  transform: scale(1.02);
+}
+
+.wordCardSelected:hover {
+  background: #1f2937;
+  border-color: #1f2937;
+}
+
+/* Feedback Message */
+.feedbackMessage {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedbackText {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.errorText {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+/* Action Row */
+.actionRow {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.actionBtn {
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 2px solid #d1d5db;
+  background: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  color: #374151;
+}
+
+.actionBtn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.actionBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.submitBtn {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #374151;
+  border-color: #374151;
+}
+
+/* Result Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlayCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 400px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.overlayTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.overlaySubtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.overlayGroups {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overlayBtn {
+  margin-top: 8px;
+  padding: 12px 28px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.overlayBtn:hover {
+  background: #374151;
+}
+
+/* Loading state */
+.loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--color-text-muted, #6b7280);
+}

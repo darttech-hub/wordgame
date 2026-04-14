@@ -1,0 +1,75 @@
+export type ErrorCode =
+  | 'INVALID_INPUT'
+  | 'INVALID_WORD'
+  | 'ALREADY_GUESSED'
+  | 'GAME_NOT_FOUND'
+  | 'GAME_ALREADY_ENDED'
+  | 'INVALID_NAME'
+  | 'PLAYER_NOT_FOUND'
+  | 'INVALID_GAME_TYPE'
+  | 'INVALID_CELL'
+  | 'INVALID_CLUE'
+  | 'NO_HINTS_LEFT'
+  | 'TOO_SHORT'
+  | 'MISSING_CENTER'
+  | 'INVALID_LETTERS'
+  | 'ALREADY_FOUND'
+  | 'NOT_A_WORD'
+  | 'TIME_OVER'
+  | 'CHAIN_BROKEN'
+  | 'ALREADY_USED'
+  | 'WRONG_COUNT'
+  | 'ALREADY_SOLVED'
+  | 'NOT_ONE_STEP'
+  | 'NO_PATH'
+  | 'INVALID_PATH'
+  | 'TIME_EXPIRED'
+  | 'INVALID_SELECTION'
+  | 'INVALID_MAPPING'
+  | 'SAME_SIDE'
+  | 'CHAIN_START_MISMATCH'
+  | 'INTERNAL_ERROR';
+
+export const ERROR_STATUS: Record<ErrorCode, number> = {
+  INVALID_INPUT: 400,
+  INVALID_WORD: 400,
+  ALREADY_GUESSED: 400,
+  GAME_NOT_FOUND: 404,
+  GAME_ALREADY_ENDED: 409,
+  INVALID_NAME: 400,
+  PLAYER_NOT_FOUND: 404,
+  INVALID_GAME_TYPE: 400,
+  INVALID_CELL: 400,
+  INVALID_CLUE: 400,
+  NO_HINTS_LEFT: 400,
+  TOO_SHORT: 400,
+  MISSING_CENTER: 400,
+  INVALID_LETTERS: 400,
+  ALREADY_FOUND: 400,
+  NOT_A_WORD: 400,
+  TIME_OVER: 409,
+  CHAIN_BROKEN: 400,
+  ALREADY_USED: 400,
+  WRONG_COUNT: 400,
+  ALREADY_SOLVED: 400,
+  NOT_ONE_STEP: 400,
+  NO_PATH: 400,
+  INVALID_PATH: 400,
+  TIME_EXPIRED: 409,
+  INVALID_SELECTION: 400,
+  INVALID_MAPPING: 400,
+  SAME_SIDE: 400,
+  CHAIN_START_MISMATCH: 400,
+  INTERNAL_ERROR: 500,
+};
+
+export class AppError extends Error {
+  constructor(
+    public readonly code: ErrorCode,
+    message: string,
+    public readonly statusCode: number = ERROR_STATUS[code]
+  ) {
+    super(message);
+    this.name = 'AppError';
+  }
+}

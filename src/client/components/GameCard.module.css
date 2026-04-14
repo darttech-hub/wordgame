@@ -1,0 +1,56 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 32px;
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card.baseball:hover { border-color: var(--accent-baseball); }
+.card.wordle:hover   { border-color: var(--accent-wordle); }
+.card.hangman:hover  { border-color: var(--accent-hangman); }
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card.baseball .title { color: var(--accent-baseball); }
+.card.wordle .title   { color: var(--accent-wordle); }
+.card.hangman .title  { color: var(--accent-hangman); }
+
+.description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.badge {
+  margin-top: 20px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.card.baseball .badge { background: rgba(59,130,246,0.15); color: var(--accent-baseball); }
+.card.wordle .badge   { background: rgba(83,141,78,0.15);  color: var(--accent-wordle); }
+.card.hangman .badge  { background: rgba(249,115,22,0.15); color: var(--accent-hangman); }
