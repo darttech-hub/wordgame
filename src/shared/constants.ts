@@ -120,6 +120,6 @@ export const LETTERBOXED = {
 // ─── 서버 ─────────────────────────────────────────────────────────────────────
 
 export const SERVER = {
-  PORT: 3000,
-  DB_PATH: './data/games.db',
+  PORT: Number(process.env['PORT'] || 3000),
+  DB_PATH: process.env['DB_PATH'] || './data/games.db',
 } as const;
